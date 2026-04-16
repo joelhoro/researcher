@@ -27,15 +27,29 @@ function displayTitle(section: DocsManualSection): string {
   return section.title;
 }
 
+function normalizeSections(raw: DocsManualSection[] | undefined): DocsManualSection[] {
+  if (!raw || !raw.length) return [];
+  return raw.map((section, index) => {
+    const id = section.id?.trim() || `${section.title || "section"}-${index}`;
+    const category = section.category === "agent_spec" ? "agent_spec" : "manual";
+    return {
+      id,
+      category,
+      title: section.title || `Section ${index + 1}`,
+      content: section.content || "",
+    };
+  });
+}
+
 export default function DocumentationPage() {
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error } = useQuery({
     queryKey: ["docs-manual"],
     queryFn: () => api.getDocsManual(),
   });
 
   const [activeId, setActiveId] = useState<string | null>(null);
 
-  const sections = data?.sections ?? [];
+  const sections = useMemo(() => normalizeSections(data?.sections), [data?.sections]);
   const manualPages = useMemo(() => sections.filter((s) => s.category === "manual"), [sections]);
   const agentPages = useMemo(() => sections.filter((s) => s.category === "agent_spec"), [sections]);
 
@@ -77,7 +91,22 @@ export default function DocumentationPage() {
   }
 
   if (isError || !data || !sections.length) {
-    return <div className="doc-portal doc-portal--loading text-error">Failed to load documentation.</div>;
+    const detail =
+      error instanceof Error
+        ? error.message
+        : typeof error === "object" && error && "message" in error
+          ? String((error as { message?: unknown }).message)
+          : "";
+    return (
+      <div className="doc-portal doc-portal--loading text-error">
+        <div>Failed to load documentation.</div>
+        {detail ? <pre className="doc-pre" style={{ marginTop: 12, fontSize: 13 }}>{detail}</pre> : null}
+        <p className="text-muted" style={{ marginTop: 12, fontSize: 13 }}>
+          In dev, the UI calls <code>/api</code> through Vite (see <code>vite.config.ts</code>). Ensure the backend is on{" "}
+          <code>127.0.0.1:8000</code> or set <code>VITE_API_BASE_URL</code>.
+        </p>
+      </div>
+    );
   }
 
   const current = activeSection ?? sections[0];
