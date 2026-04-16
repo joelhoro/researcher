@@ -1,6 +1,18 @@
 import axios from "axios";
 import type { Finding, FindingsMeta } from "../types/findings";
 
+/** Dev: proxied via Vite (`/api` → backend). Prod/preview: set `VITE_API_BASE_URL` or default to localhost API. */
+function apiBaseURL(): string {
+  const fromEnv = import.meta.env.VITE_API_BASE_URL as string | undefined;
+  if (typeof fromEnv === "string" && fromEnv.trim()) {
+    return fromEnv.trim().replace(/\/$/, "");
+  }
+  if (import.meta.env.DEV) {
+    return "/api";
+  }
+  return "http://localhost:8000/api";
+}
+
 export interface DocsManualSection {
   id: string;
   category: "manual" | "agent_spec";
@@ -14,7 +26,7 @@ export interface DocsManualResponse {
 }
 
 const client = axios.create({
-  baseURL: "http://localhost:8000/api",
+  baseURL: apiBaseURL(),
   withCredentials: true,
 });
 
