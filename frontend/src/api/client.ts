@@ -118,6 +118,15 @@ export const api = {
     const { data } = await client.post<{ run_id: string; status: string }>("/agent/run", payload ?? {});
     return data;
   },
+  async getAgentRunStatus(runId: string) {
+    const { data } = await client.get<{
+      status: string;
+      progress?: { done: number; total: number };
+      started_at?: string;
+      input?: Record<string, unknown>;
+    }>(`/agent/status/${runId}`);
+    return data;
+  },
   async getDocsManual() {
     const { data } = await client.get<DocsManualResponse>("/docs/manual");
     return data;

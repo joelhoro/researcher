@@ -3,9 +3,10 @@ import NewAnomalyPrompt from "../dev/NewAnomalyPrompt";
 
 interface Props {
   findings: Finding[];
+  onInvestigationComplete?: () => void | Promise<void>;
 }
 
-export default function Sidebar({ findings }: Props) {
+export default function Sidebar({ findings, onInvestigationComplete }: Props) {
   return (
     <aside className="findings-aside" aria-label="Findings">
       <div className="findings-aside__header">
@@ -21,7 +22,7 @@ export default function Sidebar({ findings }: Props) {
         ))}
       </ul>
       <div className="findings-aside__footer">
-        <NewAnomalyPrompt />
+        <NewAnomalyPrompt findings={findings} onRunComplete={onInvestigationComplete} />
       </div>
     </aside>
   );
