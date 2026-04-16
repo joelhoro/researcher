@@ -1,0 +1,27 @@
+{
+  "run_id": "seed-run",
+  "run_timestamp": "2026-01-01T00:00:00Z",
+  "model": "manual-seed",
+  "findings": [],
+  "coverage": {
+    "anomaly_types_investigated": [
+      "volume_spike",
+      "price_jump",
+      "vol_regime_change",
+      "momentum_injection",
+      "sudden_correlation",
+      "contagion",
+      "sector_rotation",
+      "microstructure_noise"
+    ],
+    "stocks_analyzed": 0,
+    "date_range": {
+      "start": null,
+      "end": null
+    }
+  },
+  "meta": {
+    "unknown_panel_types": [],
+    "suggested_new_anomaly_types": []
+  }
+}
