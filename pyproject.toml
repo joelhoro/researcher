@@ -1,0 +1,22 @@
+[tool.poetry]
+name = "market-anomaly"
+version = "0.1.0"
+description = "Market anomaly detection full-stack app"
+authors = ["Joel <joel@example.com>"]
+readme = "README.md"
+packages = [{ include = "backend" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.118.0"
+uvicorn = "^0.37.0"
+sqlalchemy = "^2.0.43"
+aiosqlite = "^0.21.0"
+plotly = "^6.3.0"
+pandas = "^2.3.2"
+numpy = "^2.3.3"
+anthropic = "^0.49.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

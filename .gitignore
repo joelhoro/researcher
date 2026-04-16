@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+data/*.sqlite3
+data/*.sqlite3-journal
