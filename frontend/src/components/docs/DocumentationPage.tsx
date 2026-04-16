@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { DocsManualSection } from "../../api/client";
 import { api } from "../../api/client";
+import DocumentationArticleBody from "./DocumentationArticleBody";
 
 const DOC_HASH_PREFIX = "doc/";
 
@@ -187,7 +188,7 @@ export default function DocumentationPage() {
           </p>
         </header>
         <article className="doc-portal__article">
-          <pre className="doc-pre doc-pre--portal">{current.content}</pre>
+          <DocumentationArticleBody markdown={current.content} />
         </article>
       </main>
     </div>
