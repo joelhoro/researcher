@@ -103,6 +103,7 @@ The team is role-specialized and operates through explicit handoffs, shared memo
 
 ## Folder Contents
 - `MASTER_AGENT_SPEC.md` (this file)
+- `SKILL_NEW_ROLE_ONBOARDING.md`
 - `ROLE_RESEARCHER.md`
 - `ROLE_JUNIOR_RESEARCHER.md`
 - `ROLE_UI_DESIGNER.md`

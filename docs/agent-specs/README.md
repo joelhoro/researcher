@@ -4,6 +4,7 @@ This folder contains role-based operating specifications for a coordinated multi
 
 ## Files
 - `MASTER_AGENT_SPEC.md`: shared mission, contracts, and operating cycle.
+- `SKILL_NEW_ROLE_ONBOARDING.md`: process and template for onboarding future roles.
 - `ROLE_RESEARCHER.md`
 - `ROLE_JUNIOR_RESEARCHER.md`
 - `ROLE_UI_DESIGNER.md`
