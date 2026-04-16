@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from .routers.admin_router import router as admin_router
 from .routers.agent import router as agent_router
 from .routers.docs import router as docs_router
 from .routers.findings_router import router as findings_router
@@ -37,6 +38,7 @@ app.include_router(prices_router)
 app.include_router(findings_router)
 app.include_router(agent_router)
 app.include_router(docs_router)
+app.include_router(admin_router)
 app.include_router(support_router)
 
 
