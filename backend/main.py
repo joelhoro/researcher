@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .routers.agent import router as agent_router
+from .routers.docs import router as docs_router
 from .routers.findings_router import router as findings_router
 from .routers.prices import router as prices_router
 
@@ -23,6 +24,7 @@ app.add_middleware(
 app.include_router(prices_router)
 app.include_router(findings_router)
 app.include_router(agent_router)
+app.include_router(docs_router)
 
 
 @app.get("/health")
