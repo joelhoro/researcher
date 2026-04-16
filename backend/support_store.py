@@ -355,13 +355,13 @@ async def llm_usage_summary() -> dict[str, Any]:
 
         cur = await db.execute(
             """
-            SELECT substr(created_at, 1, 10) AS day,
+            SELECT substr(created_at, 1, 10) AS key,
                    COUNT(*) AS calls,
                    SUM(COALESCE(input_tokens, 0)) AS input_tokens,
                    SUM(COALESCE(output_tokens, 0)) AS output_tokens
             FROM llm_usage_events
             GROUP BY substr(created_at, 1, 10)
-            ORDER BY day DESC
+            ORDER BY key DESC
             LIMIT 30
             """
         )
