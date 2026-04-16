@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,8 +10,18 @@ from .routers.agent import router as agent_router
 from .routers.docs import router as docs_router
 from .routers.findings_router import router as findings_router
 from .routers.prices import router as prices_router
+from .routers.support_router import router as support_router
+from .support_session import SupportUserMiddleware
+from .support_store import init_support_db
 
-app = FastAPI(title="Market Anomaly Detection API")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    await init_support_db()
+    yield
+
+
+app = FastAPI(title="Market Anomaly Detection API", lifespan=lifespan)
 
 origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")]
 app.add_middleware(
@@ -20,11 +31,13 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(SupportUserMiddleware)
 
 app.include_router(prices_router)
 app.include_router(findings_router)
 app.include_router(agent_router)
 app.include_router(docs_router)
+app.include_router(support_router)
 
 
 @app.get("/health")
