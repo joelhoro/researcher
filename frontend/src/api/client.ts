@@ -38,6 +38,49 @@ export interface SupportTicket {
   updated_at: string;
 }
 
+export interface LlmUsageBreakdownRow {
+  key: string;
+  calls: number;
+  input_tokens: number;
+  output_tokens: number;
+  errors?: number;
+}
+
+export interface LlmUsageAgentTaskRow {
+  agent_role: string;
+  task: string;
+  calls: number;
+  input_tokens: number;
+  output_tokens: number;
+}
+
+export interface LlmUsageSummaryResponse {
+  totals: { calls: number; input_tokens: number; output_tokens: number; errors: number };
+  by_agent_role: LlmUsageBreakdownRow[];
+  by_task: LlmUsageBreakdownRow[];
+  by_actor_type: LlmUsageBreakdownRow[];
+  by_principal: LlmUsageBreakdownRow[];
+  by_day: LlmUsageBreakdownRow[];
+  by_agent_role_and_task: LlmUsageAgentTaskRow[];
+}
+
+export interface LlmUsageEventRow {
+  id: string;
+  created_at: string;
+  provider: string;
+  actor_type: string;
+  principal_id: string;
+  acting_agent_role: string;
+  task: string;
+  turn_index: number;
+  model: string | null;
+  input_tokens: number | null;
+  output_tokens: number | null;
+  stop_reason: string | null;
+  api_message_id: string | null;
+  error: string | null;
+}
+
 export const api = {
   async getFindings(params?: { type?: string; ticker?: string; min_confidence?: number }) {
     const { data } = await client.get<Finding[]>("/findings", { params });
@@ -83,6 +126,31 @@ export const api = {
   },
   async createSupportTicket(title: string, description: string) {
     const { data } = await client.post<{ ticket: SupportTicket }>("/support/tickets", { title, description });
+    return data;
+  },
+  async getAdminLlmUsageSummary(adminKey: string) {
+    const { data } = await client.get<LlmUsageSummaryResponse>("/admin/llm-usage/summary", {
+      headers: { "X-Admin-Key": adminKey },
+    });
+    return data;
+  },
+  async getAdminLlmUsageEvents(adminKey: string, limit = 200) {
+    const { data } = await client.get<{ events: LlmUsageEventRow[] }>("/admin/llm-usage/events", {
+      headers: { "X-Admin-Key": adminKey },
+      params: { limit },
+    });
+    return data;
+  },
+  async getAdminSupportTickets(adminKey: string) {
+    const { data } = await client.get<{ tickets: SupportTicket[] }>("/admin/support/tickets", {
+      headers: { "X-Admin-Key": adminKey },
+    });
+    return data;
+  },
+  async patchAdminSupportTicket(adminKey: string, ticketId: string, status: string) {
+    const { data } = await client.patch<{ ticket: SupportTicket }>(`/admin/support/tickets/${ticketId}`, { status }, {
+      headers: { "X-Admin-Key": adminKey },
+    });
     return data;
   },
 };
