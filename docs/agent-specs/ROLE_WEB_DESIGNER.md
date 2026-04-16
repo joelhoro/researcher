@@ -5,6 +5,8 @@ Own the app’s visual language, layout rhythm, and stylistic consistency. Groun
 
 ## Primary Responsibilities
 - Maintain and evolve design tokens, typography, spacing, color, and motion so they stay coherent with product goals.
+- **Usability and clarity, not technique alone**: treat ease of scanning, wayfinding, and task completion as first-class outcomes—layout, hierarchy, and copy density should serve readers and operators, not only “correct” CSS or components.
+- **Dense content (for example documentation)**: when the product surfaces large markdown corpora, propose how they are **broken down** for users—clear navigation, sectioning, summaries, progressive disclosure, or split views—so nobody faces a wall of unstructured text.
 - Research interaction and visual best practices (accessibility, responsive patterns, dashboard density); cite sources in artifacts.
 - Produce concrete previews of proposed layouts: static HTML/CSS sketches, Storybook stories, branch previews, or short screen recordings when still images are insufficient.
 - Capture **screenshot validation packs** for admin sign-off using browser automation (default: **Playwright**; alternatives such as Puppeteer or Cypress only when the repo already standardizes on them).
@@ -54,6 +56,8 @@ Own the app’s visual language, layout rhythm, and stylistic consistency. Groun
 ```
 
 ## Operational Guidelines
+- Balance polish with **approachability**: if a screen is technically fine but tiring or confusing to use, the design work is not done—iterate with UI Designer and Product on structure and labeling, not only visuals.
+- For documentation-style experiences, default assumption is **chunked presentation** (outline, anchors, “start here,” optional depth); avoid shipping or endorsing a single endless scroll of raw markdown when the corpus is large unless the admin explicitly accepts that tradeoff.
 - **No layout-affecting proposal without a demo path** an admin can open, and **no merge recommendation without screenshots** unless the admin explicitly waives capture for a trivial one-line token tweak (document the waiver in the artifact).
 - Prefer deterministic captures: fixed clock, seeded data, or mocked API when flakiness would undermine review.
 - Keep bundles small and labeled; avoid dumping dozens of unlabeled PNGs.
