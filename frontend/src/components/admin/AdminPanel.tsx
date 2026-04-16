@@ -194,18 +194,16 @@ export default function AdminPanel() {
                   </tr>
                 </thead>
                 <tbody>
-                  {summaryQuery.data.by_agent_role_and_task.map(
-                    (r) => (
-                      <tr key={`${r.agent_role}-${r.task}`}>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, var(--border) 70%, transparent)", fontSize: 13 }}>{r.agent_role}</td>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, var(--border) 70%, transparent)", fontSize: 13 }}>{r.task}</td>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, var(--border) 70%, transparent)", fontSize: 13 }}>{r.calls}</td>
-                        <td style={{ padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, var(--border) 70%, transparent)", fontSize: 13, fontFamily: "ui-monospace, monospace" }}>
-                          {r.input_tokens} / {r.output_tokens}
-                        </td>
-                      </tr>
-                    ),
-                  )}
+                  {summaryQuery.data.by_agent_role_and_task.map((r) => (
+                    <tr key={`${r.agent_role}-${r.task}`}>
+                      <td style={{ padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, var(--border) 70%, transparent)", fontSize: 13 }}>{r.agent_role}</td>
+                      <td style={{ padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, var(--border) 70%, transparent)", fontSize: 13 }}>{r.task}</td>
+                      <td style={{ padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, var(--border) 70%, transparent)", fontSize: 13 }}>{r.calls}</td>
+                      <td style={{ padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, var(--border) 70%, transparent)", fontSize: 13, fontFamily: "ui-monospace, monospace" }}>
+                        {r.input_tokens} / {r.output_tokens}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
